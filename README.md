@@ -11,8 +11,8 @@ Static "coming soon" landing page for just-dev.org, built with Gulp, SCSS, and v
 
 ## Stack
 
-- Gulp 4 for build automation
-- node-sass / gulp-sass for SCSS compilation
+- Gulp 5 for build automation
+- Dart Sass via gulp-sass for SCSS compilation
 - BrowserSync for development server
 
 ## Project structure
@@ -27,9 +27,11 @@ build/            # compiled output (CSS bundle, JS bundle, HTML)
 
 ## Run locally
 
+Use Node.js 24 and install the development dependencies for the Gulp tasks.
+
 ```bash
-npm install
-gulp
+npm ci --include=dev
+npm exec -- gulp
 ```
 
 Starts BrowserSync dev server at http://localhost:3000 with file watching.
@@ -37,8 +39,6 @@ Starts BrowserSync dev server at http://localhost:3000 with file watching.
 ## Build
 
 ```bash
-npm install
-gulp html
-gulp css
-gulp js
+npm ci --include=dev
+npm exec -- gulp html css js
 ```

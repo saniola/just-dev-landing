@@ -1,5 +1,5 @@
 const gulp= require('gulp');
-const sass = require('gulp-sass');
+const sass = require('gulp-sass')(require('sass'));
 const autoprefixer = require('gulp-autoprefixer');
 const concatCss = require('gulp-concat-css');
 const cleanCSS = require('gulp-clean-css');
@@ -8,18 +8,14 @@ const browserSync = require('browser-sync').create();
 const uglify = require('gulp-uglify');
 const concat = require('gulp-concat');
 
-sass.compiler = require('node-sass');
-
-function html(done) {
-  gulp.src('client/*.html')
-  .pipe(gulp.dest('build/'));
-
-  done();
+function html() {
+  return gulp.src('client/*.html')
+    .pipe(gulp.dest('build/'));
 }
 
-function css(done) {
-  gulp.src('client/scss/**/*.scss', { sourcemaps: true })
-    .pipe(sass().on('error', sass.logError))
+function css() {
+  return gulp.src('client/scss/**/*.scss', { sourcemaps: true })
+    .pipe(sass())
     .pipe(concatCss('css/bundle.min.css'))
     .pipe(autoprefixer({
       cascade: false
@@ -27,8 +23,6 @@ function css(done) {
     .pipe(cleanCSS({compatibility: 'ie8'}))
     .pipe(gulp.dest('build/'), { sourcemaps: true })
     .pipe(browserSync.stream());
-
-  done();
 }
 
 function js() {
